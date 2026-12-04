@@ -1,0 +1,17 @@
+<%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%
+    lab.core.dto.UserDTO __u = (lab.core.dto.UserDTO) session.getAttribute("LOGIN_USER");
+    if (__u != null) {
+        request.setAttribute("MENU", lab.core.controller.Menu.forRole(application, __u.getRole()));
+    }
+%>
+<div class="top">
+    <span class="brand">Nova LAB</span>
+    <a href="MainController?action=Home">Home</a>
+    <c:forEach var="m" items="${MENU}"><a href="MainController?action=${m.action}">${m.title}</a></c:forEach>
+    <span>${sessionScope.LOGIN_USER.fullName} (${sessionScope.LOGIN_USER.role})</span>
+    <a href="MainController?action=Logout">Logout</a>
+</div>
+<div class="wrap">
+<c:if test="${not empty sessionScope.FLASH}"><div class="flash">${sessionScope.FLASH}</div><c:remove var="FLASH" scope="session"/></c:if>
+<c:if test="${not empty ERROR}"><div class="error">${ERROR}</div></c:if>
