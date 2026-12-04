@@ -42,8 +42,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Run core script, then every part script, then demo data
         run: |
-          sleep 20
-          SQL="/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P Ci_Passw0rd! -b"
-          $SQL -i sql/000_core_create.sql
-          for f in sql/*_create.sql; do [ "$f" = "sql/000_core_create.sql" ] || $SQL -i "$f"; done
-          for f in sql/*_demo.sql; do $SQL -i "$f"; done
+          C=$(docker ps -q --filter "ancestor=mcr.microsoft.com/mssql/server:2019-latest" | head -1)
+          TOOL=$(docker exec "$C" sh -c 'ls /opt/mssql-tools18/bin/sqlcmd /opt/mssql-tools/bin/sqlcmd 2>/dev/null | head -1')
+          case "$TOOL" in *tools18*) TRUST="-C" ;; *) TRUST="" ;; esac
+          SQL="docker exec $C $TOOL $TRUST -S localhost -U sa -P Ci_Passw0rd! -b"
+          for i in $(seq 1 30); do $SQL -Q "SELECT 1" >/dev/null 2>&1 && break; sleep 3; done
+          docker cp sql "$C":/tmp/sql
+          $SQL -i /tmp/sql/000_core_create.sql
+          for f in sql/*_create.sql; do [ "$f" = "sql/000_core_create.sql" ] || $SQL -i "/tmp/$f"; done
+          for f in sql/*_demo.sql; do $SQL -i "/tmp/$f"; done
