@@ -29,11 +29,13 @@ Phần mẫu `ex` (ghi chú dự án) có đủ Thêm, Xem có tìm kiếm và p
 - Mở tab Actions xem ba kiểm tra tự động: quy tắc, biên dịch JDK 8, chạy SQL trên SQL Server. Đỏ thì sửa trong ngày.
 
 ## Các mốc
+Ngày 1 là 04/12. Ngày chấm là 14/12: code tại lớp và vấn đáp.
+
 | Mốc | Hạn | Trên repo phải có |
 |---|---|---|
-| 1 | 23:59 ngày 08/12 | `docs/<mã>/design.md`, `sql/<mã>_create.sql` |
-| 2 | 23:59 ngày 10/12 | CRUD hai bảng chạy được |
-| 3 | 22:00 ngày 16/12 | Bản cuối, ba kiểm tra xanh |
+| 1 | 23:59 của Ngày 2 | `docs/<mã>/design.md`, `sql/<mã>_create.sql` |
+| 2 | 23:59 của Ngày 4 | CRUD hai bảng chạy được |
+| 3 | 22:00 của Ngày 10 | Bản cuối, ba kiểm tra xanh |
 
 ## Quy tắc
 - Không sửa phần lõi: `lab.core`, `web/core`, `login.jsp`, `css`, `tools`, `.github`, phần mẫu `ex`.

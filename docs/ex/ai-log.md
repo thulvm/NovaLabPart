@@ -10,4 +10,4 @@ Khai đúng thì được đủ điểm mục này, dùng nhiều hay ít AI kh�
 ## Từng lần dùng AI
 | STT | Ngày | Em nhờ AI việc gì | Câu lệnh chính em đã gõ | AI sai ở đâu | Em sửa thế nào |
 |---|---|---|---|---|---|
-| 1 | 07/12 | Viết DAO phân trang | "viết DAO phân trang cho SQL Server bằng JDBC" | Dùng LIMIT, SQL Server không có | Đổi sang OFFSET ? ROWS FETCH NEXT ? ROWS ONLY |
+| 1 | 04/12 | Viết DAO phân trang | "viết DAO phân trang cho SQL Server bằng JDBC" | Dùng LIMIT, SQL Server không có | Đổi sang OFFSET ? ROWS FETCH NEXT ? ROWS ONLY |
