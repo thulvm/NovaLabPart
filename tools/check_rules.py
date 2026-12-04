@@ -21,7 +21,8 @@ if not re.fullmatch(r"[A-Za-z]{2}\d{6}", sid) or sid == "SE000000":
 # Core files must stay exactly as in the template (the first commit of the repo).
 root = subprocess.run(["git", "rev-list", "--max-parents=0", "HEAD"], capture_output=True, text=True).stdout.split()
 CORE = ("src/java/lab/core/", "web/core/", "web/login.jsp", "web/css/", "web/WEB-INF/web.xml", "sql/000_core_create.sql",
-        "src/java/lab/ex/", "web/ex/", "docs/ex/", "tools/", ".github/", "lib/", "nbproject/", "build.xml")
+        "src/java/lab/ex/", "web/ex/", "docs/ex/", "tools/", ".github/", "lib/")
+# nbproject/ and build.xml are not checked: NetBeans rewrites them when the project is opened on another machine.
 if root:
     changed = subprocess.run(["git", "diff", "--name-only", root[-1], "HEAD"], capture_output=True, text=True).stdout.split()
     for f in changed:
