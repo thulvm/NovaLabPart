@@ -1,6 +1,6 @@
 # Thiết kế phần EX
 
-## Bảng dữ liệu
+## Bảng dữ liệu được cấp và chức năng dùng bảng
 | Bảng | Cột | Khoá | Ghi chú |
 |---|---|---|---|
 | EX_Notes | noteId, projectId, userId, content, createdAt, updatedAt | noteId | content tối đa 200 ký tự |

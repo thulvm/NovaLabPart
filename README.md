@@ -18,7 +18,7 @@ Mỗi sinh viên tạo một repo riêng từ repo mẫu này và làm phần c�
 | JSP | `web/tb2/` |
 | Route | `web/WEB-INF/routes/tb2.properties` (action `tb2.Borrow` ứng với khoá `Borrow`) |
 | Menu | `web/WEB-INF/modules/tb2.properties` |
-| SQL | `sql/tb2_create.sql`, `sql/tb2_demo.sql`, bảng bắt đầu bằng `TB2_` |
+| SQL | `sql/tb2_create.sql` (cơ sở dữ liệu được cấp sẵn, không đổi tên bảng và cột), `sql/tb2_demo.sql` |
 | Tài liệu | `docs/tb2/`: design.md, edge-cases.md, ai-log.md, daily.md |
 
 Phần mẫu `ex` (ghi chú dự án) có đủ Thêm, Xem có tìm kiếm và phân trang, Sửa, Xoá trên một bảng: `lab.ex.controller.NoteController`, `lab.ex.dao.NoteDAO`, `web/ex/list.jsp`. Bài của em cần CRUD trên hai bảng có quan hệ, theo tài liệu phần em đã nhận.
@@ -33,7 +33,7 @@ Ngày 1 là 04/12. Ngày chấm là 14/12: code tại lớp và vấn đáp.
 
 | Mốc | Hạn | Trên repo phải có |
 |---|---|---|
-| 1 | 23:59 của Ngày 2 | `docs/<mã>/design.md`, `sql/<mã>_create.sql` |
+| 1 | 23:59 của Ngày 2 | `sql/<mã>_create.sql` (file SQL được cấp, chép nguyên văn), `docs/<mã>/design.md` |
 | 2 | 23:59 của Ngày 4 | CRUD hai bảng chạy được |
 | 3 | 22:00 của Ngày 10 | Bản cuối, ba kiểm tra xanh |
 
